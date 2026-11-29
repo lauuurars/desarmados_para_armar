@@ -69,17 +69,22 @@ export function SiteFooter({
 
   // Mide la altura real del contenido para validar la regla del 85 % del viewport y fijar la altura del wrapper en móvil
   useEffect(() => {
-    const el = depthRef.current;
-    if (!el) return;
+    const depthEl = depthRef.current;
+    if (!depthEl) return;
 
     const updateHeight = () => {
-      const h = Math.ceil(el.getBoundingClientRect().height);
+      const depthH = depthEl.getBoundingClientRect().height;
+      const bandH = bandRef.current
+        ? bandRef.current.getBoundingClientRect().height
+        : 0;
+      const h = Math.ceil(isMobile ? depthH + bandH : depthH);
       if (h > 0) setMeasuredHeight(h);
     };
 
     updateHeight();
     const ro = new ResizeObserver(updateHeight);
-    ro.observe(el);
+    ro.observe(depthEl);
+    if (bandRef.current) ro.observe(bandRef.current);
     return () => ro.disconnect();
   }, [isMobile]);
 
@@ -267,14 +272,9 @@ export function SiteFooter({
           0
         );
 
-        // 1. 0–25 %: franja amarilla y su texto
+        // 1. La franja amarilla permanece fija desde el inicio pegada al borde inferior
         if (bandRef.current) {
-          tl.fromTo(
-            bandRef.current,
-            { opacity: 0, y: 12 },
-            { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' },
-            0
-          );
+          gsap.set(bandRef.current, { clearProps: 'transform,opacity' });
         }
 
         // 2. 25–50 %: créditos («Realizado por:» desde máscara + nombres con 0.1 de retraso)
@@ -484,16 +484,14 @@ export function SiteFooter({
         ref={curtainRef}
         className={
           isCurtainActive
-            ? 'absolute inset-0 will-change-transform'
-            : 'relative w-full h-full'
+            ? 'absolute inset-0 flex flex-col justify-between will-change-transform'
+            : 'relative flex h-full w-full flex-col justify-between'
         }
       >
         <div
           ref={depthRef}
           className={`relative w-full will-change-transform ${
-            !isMobile
-              ? 'h-full'
-              : 'flex flex-col justify-between pt-[72px]'
+            !isMobile ? 'h-full' : 'pt-[72px]'
           }`}
         >
           {/* Área roja principal */}
@@ -648,20 +646,20 @@ export function SiteFooter({
               </p>
             </div>
           </div>
+        </div>
 
-          {/* Franja amarilla inferior */}
-          <div
-            ref={bandRef}
-            className={
-              !isMobile
-                ? 'absolute inset-x-0 bottom-0 z-20 flex h-[4.96vw] min-h-[60px] w-full items-center justify-center bg-[#e1bc4e] px-4'
-                : 'relative z-20 flex min-h-[68px] w-full items-center justify-center bg-[#e1bc4e] px-4 py-3'
-            }
-          >
-            <p className="text-center font-body text-[clamp(24px,1.653vw,25px)] font-normal leading-[1.3] text-[#6d5601]">
-              {FOOTER_DATA.copyright}
-            </p>
-          </div>
+        {/* Franja amarilla inferior: fuera de depthRef para mantenerse fija al borde inferior */}
+        <div
+          ref={bandRef}
+          className={
+            !isMobile
+              ? 'absolute inset-x-0 bottom-0 z-20 flex h-[4.96vw] min-h-[60px] w-full items-center justify-center bg-[#e1bc4e] px-4'
+              : 'relative z-20 flex min-h-[68px] w-full items-center justify-center bg-[#e1bc4e] px-4 py-3'
+          }
+        >
+          <p className="text-center font-body text-[clamp(24px,1.653vw,25px)] font-normal leading-[1.3] text-[#6d5601]">
+            {FOOTER_DATA.copyright}
+          </p>
         </div>
       </div>
     </footer>
