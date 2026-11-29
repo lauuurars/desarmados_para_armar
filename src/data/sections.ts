@@ -20,4 +20,9 @@ export const SECTIONS: SectionItem[] = [
     label: '¿Qué permite imaginar el futuro?',
     ready: true,
   },
+  {
+    id: 'herencia',
+    label: 'La Herencia que nos Une',
+    ready: true,
+  },
 ];

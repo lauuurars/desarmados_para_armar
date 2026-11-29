@@ -6,7 +6,7 @@ import { Menu } from './components/Menu';
 import { Hero } from './components/Hero/Hero';
 import { Roots } from './components/Roots/Roots';
 import { FutureSection } from './components/Future/FutureSection';
-import { SITE_COPY } from './data/copy';
+import { HeritageSection } from './components/Heritage/HeritageSection';
 import { useFinePointer } from './hooks/useFinePointer';
 import { useLenis } from './hooks/useLenis';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
@@ -143,14 +143,7 @@ export function App() {
           onDarkOverlayChange={setIsOnFutureDark}
         />
 
-        <section
-          id="seccion-4"
-          className="flex min-h-[50svh] w-full items-center justify-center bg-cream px-6 py-24 text-green"
-        >
-          <p className="font-display text-2xl tracking-[-0.04em] text-green/50">
-            {SITE_COPY.section4.placeholder}
-          </p>
-        </section>
+        <HeritageSection prefersReducedMotion={prefersReducedMotion} />
       </main>
     </>
   );
