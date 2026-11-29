@@ -9,6 +9,7 @@ import { FutureSection } from './components/Future/FutureSection';
 import { HeritageSection } from './components/Heritage/HeritageSection';
 import { TerritorySection } from './components/Territory/TerritorySection';
 import { GuaranteesSection } from './components/Guarantees/GuaranteesSection';
+import { VisualDividerSection } from './components/Divider/VisualDividerSection';
 import { useFinePointer } from './hooks/useFinePointer';
 import { useLenis } from './hooks/useLenis';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
@@ -166,6 +167,8 @@ export function App() {
           isFinePointer={isFinePointer}
           prefersReducedMotion={prefersReducedMotion}
         />
+
+        <VisualDividerSection prefersReducedMotion={prefersReducedMotion} />
       </main>
     </>
   );
