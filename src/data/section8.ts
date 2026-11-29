@@ -17,6 +17,7 @@ export interface SourceEntry {
 export const SECTION_8_DATA = {
   id: 'apoyo',
   support: {
+    marker: '[05]',
     title: 'Hablar también es una forma de cuidar',
     intro:
       'El miedo y la violencia pueden afectar el bienestar emocional. Escuchar sin juzgar y buscar apoyo profesional puede marcar una diferencia. Si tú o alguien cercano lo necesita, estas son líneas oficiales:',

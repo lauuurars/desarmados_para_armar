@@ -89,7 +89,7 @@ export function Menu({
       aria-label={SITE_COPY.menuNavLabel}
       aria-hidden={!isOpen}
       {...(!isOpen ? ({ inert: '' } as Record<string, unknown>) : {})}
-      className={`fixed inset-0 z-40 flex items-center justify-center bg-green px-6 text-cream-text ${
+      className={`fixed inset-0 z-40 flex flex-col items-center overflow-y-auto bg-green px-6 pb-10 pt-[112px] text-cream-text md:px-12 md:pt-[124px] ${
         prefersReducedMotion
           ? 'transition-opacity duration-150'
           : 'transition-all duration-500 ease-out'
@@ -101,12 +101,18 @@ export function Menu({
             : 'pointer-events-none opacity-0 -translate-y-4'
       }`}
     >
-      <nav aria-label={SITE_COPY.menuNavLabel} className="w-full max-w-3xl">
-        <ul className="flex flex-col items-center gap-8 text-center md:gap-10">
+      <nav
+        aria-label={SITE_COPY.menuNavLabel}
+        className="my-auto w-full max-w-[min(640px,calc(100vw-48px))] md:max-w-[min(640px,calc(100vw-180px))]"
+      >
+        <ul className="flex flex-col divide-y divide-cream-text/15 text-center">
           {SECTIONS.map((section, index) => {
             if (!section.ready) {
               return (
-                <li key={section.id} className="flex flex-col items-center gap-2">
+                <li
+                  key={section.id}
+                  className="flex flex-col items-center gap-1.5 py-3 md:py-3.5"
+                >
                   <span
                     role="link"
                     tabIndex={0}
@@ -117,11 +123,16 @@ export function Menu({
                         event.preventDefault();
                       }
                     }}
-                    className="cursor-not-allowed font-display text-[clamp(30px,4.5vw,58px)] leading-tight tracking-[-0.06em] text-cream-text/40"
+                    className="inline-flex cursor-not-allowed items-baseline justify-center gap-3 font-display text-[clamp(20px,2.15vw,32px)] leading-[1.25] tracking-[-0.06em] text-cream-text/40"
                   >
-                    {section.label}
+                    {section.marker && (
+                      <span className="text-[0.55em] tracking-[-0.04em] text-cream-text/40">
+                        {section.marker}
+                      </span>
+                    )}
+                    <span>{section.label}</span>
                   </span>
-                  <span className="font-body text-sm italic tracking-wide text-cream-text/55">
+                  <span className="font-body text-xs italic tracking-wide text-cream-text/55">
                     {SITE_COPY.menuComingSoon}
                   </span>
                 </li>
@@ -129,7 +140,7 @@ export function Menu({
             }
 
             return (
-              <li key={section.id}>
+              <li key={section.id} className="py-3 md:py-3.5">
                 <a
                   ref={index === 0 ? firstLinkRef : undefined}
                   href={`#${section.id}`}
@@ -137,9 +148,14 @@ export function Menu({
                     event.preventDefault();
                     onSelectSection(section.id);
                   }}
-                  className="inline-block font-display text-[clamp(32px,4.8vw,64px)] leading-tight tracking-[-0.06em] text-cream-text transition-opacity duration-300 hover:opacity-75"
+                  className="inline-flex items-baseline justify-center gap-3 font-display text-[clamp(20px,2.15vw,32px)] leading-[1.25] tracking-[-0.06em] text-cream-text transition-opacity duration-300 hover:opacity-70"
                 >
-                  {section.label}
+                  {section.marker && (
+                    <span className="text-[0.55em] tracking-[-0.04em] text-cream-text/65">
+                      {section.marker}
+                    </span>
+                  )}
+                  <span>{section.label}</span>
                 </a>
               </li>
             );

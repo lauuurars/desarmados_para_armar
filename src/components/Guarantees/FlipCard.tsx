@@ -138,17 +138,17 @@ export const FlipCard = forwardRef<FlipCardHandle, FlipCardProps>(
       });
 
       if (nextFlipped) {
-        // Preparar texto del reverso para fade + subida 12 px al pasar de la mitad
-        gsap.set([titleEl, bodyEl], { opacity: 0, y: 12 });
+        // Preparar texto del reverso para fade + subida sutil al pasar de la mitad
+        gsap.set([titleEl, bodyEl], { opacity: 0, y: 8 });
 
         tl.to(
           outer,
           {
             rotation: 0,
-            scale: 1.06,
+            scale: 1.04,
             y: 0,
-            duration: 0.9,
-            ease: 'power3.inOut',
+            duration: 0.65,
+            ease: 'sine.inOut',
           },
           0
         )
@@ -156,8 +156,8 @@ export const FlipCard = forwardRef<FlipCardHandle, FlipCardProps>(
             inner,
             {
               rotationY: 180,
-              duration: 0.9,
-              ease: 'power3.inOut',
+              duration: 0.65,
+              ease: 'sine.inOut',
             },
             0
           )
@@ -166,20 +166,20 @@ export const FlipCard = forwardRef<FlipCardHandle, FlipCardProps>(
             {
               opacity: 1,
               y: 0,
-              duration: 0.36,
+              duration: 0.34,
               ease: 'power2.out',
             },
-            0.44
+            0.26
           )
           .to(
             bodyEl,
             {
               opacity: 1,
               y: 0,
-              duration: 0.36,
+              duration: 0.34,
               ease: 'power2.out',
             },
-            0.56
+            0.34
           );
       } else {
         tl.to(
@@ -188,16 +188,16 @@ export const FlipCard = forwardRef<FlipCardHandle, FlipCardProps>(
             rotation: restTilt,
             scale: 1,
             y: 0,
-            duration: 0.9,
-            ease: 'power3.inOut',
+            duration: 0.65,
+            ease: 'sine.inOut',
           },
           0
         ).to(
           inner,
           {
             rotationY: 0,
-            duration: 0.9,
-            ease: 'power3.inOut',
+            duration: 0.65,
+            ease: 'sine.inOut',
           },
           0
         );
@@ -210,16 +210,16 @@ export const FlipCard = forwardRef<FlipCardHandle, FlipCardProps>(
         prefersReducedMotion ||
         !interactiveReady ||
         isAnimatingRef.current ||
-        isFlipped ||
         !outerRef.current
       ) {
         return;
       }
       gsap.to(outerRef.current, {
-        y: -6,
-        rotation: restTilt + 1.5,
-        duration: 0.28,
-        ease: 'power2.out',
+        y: isFlipped ? -5 : -8,
+        scale: isFlipped ? 1.055 : 1.035,
+        rotation: isFlipped ? 0 : restTilt + 1.2,
+        duration: 0.55,
+        ease: 'power3.out',
         overwrite: 'auto',
       });
     };
@@ -229,16 +229,16 @@ export const FlipCard = forwardRef<FlipCardHandle, FlipCardProps>(
         !isFinePointer ||
         prefersReducedMotion ||
         isAnimatingRef.current ||
-        isFlipped ||
         !outerRef.current
       ) {
         return;
       }
       gsap.to(outerRef.current, {
         y: 0,
-        rotation: restTilt,
-        duration: 0.32,
-        ease: 'power2.out',
+        scale: isFlipped ? 1.04 : 1,
+        rotation: isFlipped ? 0 : restTilt,
+        duration: 0.6,
+        ease: 'power3.out',
         overwrite: 'auto',
       });
     };
@@ -249,7 +249,7 @@ export const FlipCard = forwardRef<FlipCardHandle, FlipCardProps>(
         className="relative will-change-transform"
         style={{
           zIndex,
-          perspective: '1000px',
+          perspective: '1600px',
           transform: `rotate(${restTilt}deg)`,
           width: isMobile ? '78%' : 'clamp(220px, 22.29vw, 337px)',
           maxWidth: '337px',
@@ -275,7 +275,7 @@ export const FlipCard = forwardRef<FlipCardHandle, FlipCardProps>(
             <div
               ref={frontFaceRef}
               aria-hidden="true"
-              className="absolute inset-0 overflow-hidden rounded-[clamp(24px,2.31vw,35px)] shadow-md"
+              className="absolute inset-0 overflow-hidden rounded-[clamp(24px,2.31vw,35px)] shadow-md transition-shadow duration-500 ease-out group-hover:shadow-xl"
               style={{
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden',
@@ -295,7 +295,7 @@ export const FlipCard = forwardRef<FlipCardHandle, FlipCardProps>(
             {/* CARA POSTERIOR (HTML/CSS accesible siempre en el DOM) */}
             <div
               ref={backFaceRef}
-              className="absolute inset-0 flex flex-col items-center justify-center rounded-[clamp(24px,2.31vw,35px)] px-[11%] py-[10%] shadow-lg"
+              className="absolute inset-0 flex flex-col items-center justify-center rounded-[clamp(24px,2.31vw,35px)] px-[11%] py-[10%] shadow-lg transition-shadow duration-500 ease-out group-hover:shadow-xl"
               style={{
                 backgroundColor: card.color,
                 color: card.textColor,

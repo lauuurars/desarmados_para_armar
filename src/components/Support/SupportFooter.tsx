@@ -488,6 +488,10 @@ export function SupportFooter({
           ref={supportHeaderRef}
           className="flex flex-col items-center text-center"
         >
+          <span className="mb-3 font-display text-[clamp(16px,1.32vw,20px)] font-normal tracking-[-0.1em] text-cream-text">
+            {SECTION_8_DATA.support.marker}
+          </span>
+
           <h2
             id="support-footer-heading"
             aria-label={SECTION_8_DATA.support.title}

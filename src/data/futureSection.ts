@@ -3,7 +3,7 @@ import img2 from '../assets/images/section3/2.jpg';
 import img3 from '../assets/images/section3/3.jpg';
 import img4 from '../assets/images/section3/4.jpg';
 import img5 from '../assets/images/section3/5.jpg';
-import img6 from '../assets/images/section3/6.jpg';
+import zoomImg from '../assets/images/section3/zoom.png';
 import img7 from '../assets/images/section3/7.jpg';
 import img8 from '../assets/images/section3/8.jpg';
 import guapiSchool from '../assets/images/section3/guapi-school.jpg';
@@ -88,8 +88,8 @@ export const ORBIT_PHOTOS: OrbitPhotoItem[] = [
   },
   {
     id: 'orbit-6',
-    src: img6,
-    alt: 'Salón de clases con pupitres apilados y un letrero en la pared que dice No hable en voz alta',
+    src: zoomImg,
+    alt: 'Patio y aulas de una escuela rural pintada de terracota y amarillo rodeada de vegetación',
     xPct: 43,
     yPct: 87,
     widthVw: 10.2,
@@ -142,8 +142,8 @@ export const ORBIT_BLOBS: OrbitBlobItem[] = [
 
 export const FUTURE_MEDIA = {
   zoomPhoto: {
-    src: img6,
-    alt: 'Salón de clases con sillas apiladas en el Pacífico colombiano',
+    src: zoomImg,
+    alt: 'Patio y aulas de una escuela rural pintada de terracota y amarillo rodeada de vegetación',
   },
   guapiSchool: {
     src: guapiSchool,
