@@ -1,0 +1,5 @@
+node_modules
+dist
+.figma-ref
+*.local
+.DS_Store

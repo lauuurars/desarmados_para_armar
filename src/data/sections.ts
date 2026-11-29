@@ -1,0 +1,23 @@
+export interface SectionItem {
+  id: string;
+  label: string;
+  ready: boolean;
+}
+
+export const SECTIONS: SectionItem[] = [
+  {
+    id: 'inicio',
+    label: 'Inicio',
+    ready: true,
+  },
+  {
+    id: 'raices',
+    label: 'Raíces para imaginar el futuro',
+    ready: true,
+  },
+  {
+    id: 'seccion-3',
+    label: '¿Qué permite imaginar el futuro?',
+    ready: false,
+  },
+];

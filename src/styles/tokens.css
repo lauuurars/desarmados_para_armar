@@ -1,0 +1,47 @@
+:root {
+  /* Colores principales */
+  --color-bg-cream: #f2edde;
+  --color-green: #315132;
+  --color-cream-text: #f1edde;
+  --color-accent-red: #b63d2b;
+
+  /* Colores de estampillas */
+  --color-orange: #da6b34;
+  --color-olive: #a0b83d;
+  --color-yellow: #eec751;
+
+  /* Tipografías */
+  --font-display: 'Old Standard TT', Georgia, serif;
+  --font-body: 'EB Garamond', Georgia, serif;
+
+  /* Escala tipográfica fluida (referencia 1512 px) */
+  --text-hero-title: clamp(64px, 9.92vw, 150px);
+  --leading-hero-title: 0.667;
+  --text-roots-title: clamp(40px, 5.29vw, 80px);
+  --leading-roots-title: 1.15;
+  --text-hero-motto: clamp(20px, 1.98vw, 30px);
+  --text-subtitle: clamp(16px, 1.52vw, 23px);
+  --text-roots-body: clamp(16px, 1.32vw, 20px);
+  --text-chip: clamp(15px, 1.52vw, 23px);
+
+  /* Layout y responsividad (ajustables para <= 768 px) */
+  --hero-photo-size: clamp(148px, 14.81vw, 224px);
+  --hero-photo-height: clamp(147px, 14.68vw, 222px);
+  --hero-photo-left: clamp(20px, 9.06vw, 137px);
+  --hero-photo-top: clamp(-140px, -9.5vw, -92px);
+  --stamp-max-width: min(70.24vw, 1062px, calc((100svh - 335px) * 1.70556));
+  --stamp-peek-step: clamp(10px, 1.09vw, 16.5px);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --text-hero-title: clamp(64px, 15vw, 84px);
+    --leading-hero-title: 0.78;
+    --hero-photo-size: 132px;
+    --hero-photo-height: 131px;
+    --hero-photo-left: 20px;
+    --hero-photo-top: 96px;
+    --stamp-max-width: 90vw;
+    --stamp-peek-step: 10px;
+  }
+}

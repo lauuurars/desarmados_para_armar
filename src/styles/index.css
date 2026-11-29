@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: var(--color-bg-cream);
+    color: var(--color-green);
+    font-family: var(--font-body);
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background-color: var(--color-bg-cream);
+    color: var(--color-green);
+  }
+
+  :where(a:any-link, button):focus-visible {
+    outline: 3px solid var(--color-accent-red);
+    outline-offset: 4px;
+  }
+}
+
+/* Utilidad accesible para lectores de pantalla y skip links */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Simulación de peso continuo por letra en Old Standard TT */
+.hero-letter {
+  display: inline-block;
+  --w: 0;
+  -webkit-text-stroke: calc(var(--w) * var(--max-stroke-em, 0.022em)) currentColor;
+  paint-order: stroke fill;
+  will-change: auto;
+}
