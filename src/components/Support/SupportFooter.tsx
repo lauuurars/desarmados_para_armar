@@ -544,14 +544,14 @@ export function SupportFooter({
               }}
               className="flex will-change-transform"
             >
-              <a
-                href={card.telHref}
+              <article
+                tabIndex={0}
                 aria-label={`${card.label}, teléfono ${card.number}. ${card.description}`}
                 style={{
                   backgroundColor: card.bgColor,
                   color: card.textColor,
                 }}
-                className={`flex min-h-[clamp(210px,18.65vw,282px)] w-full flex-col items-center justify-center gap-[10px] rounded-[28px] px-[clamp(20px,2.12vw,32px)] py-[clamp(22px,1.85vw,28px)] text-center no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream-text focus-visible:ring-offset-4 focus-visible:ring-offset-green ${
+                className={`flex min-h-[clamp(210px,18.65vw,282px)] w-full flex-col items-center justify-center gap-[10px] rounded-[28px] px-[clamp(20px,2.12vw,32px)] py-[clamp(22px,1.85vw,28px)] text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream-text focus-visible:ring-offset-4 focus-visible:ring-offset-green ${
                   allowHover
                     ? 'transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-[6px] hover:shadow-[0_18px_40px_rgba(0,0,0,0.18)]'
                     : ''
@@ -577,7 +577,7 @@ export function SupportFooter({
                 >
                   {card.description}
                 </span>
-              </a>
+              </article>
             </div>
           ))}
         </div>

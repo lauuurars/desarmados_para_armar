@@ -1,6 +1,9 @@
 import { useEffect, useRef, type RefObject } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { HERO_GALLERY_LABEL, HERO_IMAGES } from '../../data/heroImages';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const CYCLE_MS = 400;
 const LERP = 0.12;
@@ -41,6 +44,7 @@ export function CursorImages({
     }
 
     let isFollowing = false;
+    let isHiddenBySection2 = false;
     let activeIndex = 0;
     let cycleTimer: number | null = null;
     let idleTimer: number | null = null;
@@ -78,6 +82,7 @@ export function CursorImages({
     };
 
     const returnToRest = () => {
+      if (isHiddenBySection2) return;
       isFollowing = false;
       stopCycle();
       if (idleTimer !== null) {
@@ -95,6 +100,53 @@ export function CursorImages({
         ease: 'power2.out',
         overwrite: 'auto',
       });
+    };
+
+    const hideBehindSection2 = () => {
+      if (isHiddenBySection2) return;
+      isHiddenBySection2 = true;
+      isFollowing = false;
+      stopCycle();
+      if (idleTimer !== null) {
+        window.clearTimeout(idleTimer);
+        idleTimer = null;
+      }
+      // Congela el desplazamiento actual para que se desvanezca en su sitio sin volver al origen fijo
+      targetX = currentX;
+      targetY = currentY;
+      gsap.to(frame, {
+        opacity: 0,
+        scale: 0.92,
+        duration: 0.45,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      });
+    };
+
+    const showInSection1 = () => {
+      if (!isHiddenBySection2) return;
+      isHiddenBySection2 = false;
+      isFollowing = false;
+      stopCycle();
+      currentX = 0;
+      currentY = 0;
+      targetX = 0;
+      targetY = 0;
+      activeIndex = 0;
+      showIndex(0);
+      gsap.fromTo(
+        frame,
+        { x: 0, y: 0, scale: 0.94, opacity: 0 },
+        {
+          x: 0,
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.4,
+          ease: 'power2.out',
+          overwrite: 'auto',
+        }
+      );
     };
 
     const tick = () => {
@@ -123,8 +175,24 @@ export function CursorImages({
       }
     };
 
+    const rootsEl = document.getElementById('raices');
+
+    const isNearSection2 = () => {
+      if (!rootsEl) return false;
+      const rootsTop = rootsEl.getBoundingClientRect().top;
+      const frameBottom = frame.getBoundingClientRect().bottom;
+      return rootsTop <= window.innerHeight * 0.5 || frameBottom >= rootsTop - 24;
+    };
+
     const handlePointerMove = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+      if (isHiddenBySection2) {
+        if (!isNearSection2()) {
+          isHiddenBySection2 = false;
+        } else {
+          return;
+        }
+      }
 
       const sectionRect = section.getBoundingClientRect();
       const restCenter = getRestOrigin();
@@ -159,12 +227,42 @@ export function CursorImages({
       ensureLoop();
     };
 
-    const handlePointerLeave = () => {
+    const handlePointerLeave = (event: PointerEvent) => {
+      const sectionRect = section.getBoundingClientRect();
+      // Si el puntero sale hacia abajo cerca del fondo verde de la sección 2, desvanecer en su sitio
+      if (event.clientY >= sectionRect.bottom - 6 && isNearSection2()) {
+        hideBehindSection2();
+        return;
+      }
       if (isFollowing) {
         returnToRest();
         ensureLoop();
       }
     };
+
+    const section2Trigger = rootsEl
+      ? ScrollTrigger.create({
+          trigger: rootsEl,
+          start: 'top bottom',
+          end: 'top top',
+          onUpdate: () => {
+            if (isNearSection2()) {
+              hideBehindSection2();
+            } else {
+              const rootsTop = rootsEl.getBoundingClientRect().top;
+              const frameBottom = frame.getBoundingClientRect().bottom;
+              if (
+                rootsTop > window.innerHeight * 0.55 &&
+                frameBottom < rootsTop - 48
+              ) {
+                showInSection1();
+              }
+            }
+          },
+          onLeave: hideBehindSection2,
+          onLeaveBack: showInSection1,
+        })
+      : null;
 
     section.addEventListener('pointermove', handlePointerMove, { passive: true });
     section.addEventListener('pointerleave', handlePointerLeave);
@@ -172,6 +270,7 @@ export function CursorImages({
     return () => {
       section.removeEventListener('pointermove', handlePointerMove);
       section.removeEventListener('pointerleave', handlePointerLeave);
+      section2Trigger?.kill();
       stopCycle();
       if (idleTimer !== null) window.clearTimeout(idleTimer);
       if (rafId !== null) window.cancelAnimationFrame(rafId);

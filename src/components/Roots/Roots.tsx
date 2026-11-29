@@ -14,7 +14,7 @@ export function Roots({ isFinePointer, prefersReducedMotion }: RootsProps) {
     <section
       id="raices"
       ref={sectionRef}
-      className="relative flex min-h-[100svh] w-full flex-col items-center justify-start overflow-hidden bg-green px-5 pb-10 pt-[108px] text-cream-text md:justify-center md:px-10 md:pb-12 md:pt-[108px]"
+      className="relative z-10 flex min-h-[100svh] w-full flex-col items-center justify-start overflow-hidden bg-green px-5 pb-10 pt-[108px] text-cream-text md:justify-center md:px-10 md:pb-12 md:pt-[108px]"
     >
       <div className="mx-auto flex w-full max-w-[1512px] flex-col items-center">
         <h2
