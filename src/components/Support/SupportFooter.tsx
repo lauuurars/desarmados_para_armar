@@ -472,11 +472,11 @@ export function SupportFooter({
   );
 
   return (
-    <footer
+    <section
       ref={footerRef}
       id={SECTION_8_DATA.id}
       aria-labelledby="support-footer-heading"
-      className="relative w-full overflow-x-clip bg-green px-[clamp(20px,7.94vw,120px)] pt-[clamp(96px,7.4vw,112px)] pb-[clamp(56px,5.2vw,78px)] text-cream-text"
+      className="relative z-10 w-full overflow-x-clip bg-green px-[clamp(20px,7.94vw,120px)] pt-[clamp(96px,7.4vw,112px)] pb-[clamp(56px,5.2vw,78px)] text-cream-text"
       {...(isInert ? ({ inert: '' } as Record<string, unknown>) : {})}
     >
       <div
@@ -665,6 +665,6 @@ export function SupportFooter({
           </div>
         </div>
       </div>
-    </footer>
+    </section>
   );
 }
