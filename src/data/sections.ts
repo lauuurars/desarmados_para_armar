@@ -30,4 +30,9 @@ export const SECTIONS: SectionItem[] = [
     label: 'Un territorio al que queremos volver',
     ready: true,
   },
+  {
+    id: 'garantias',
+    label: 'Que cuidar No cueste el Futuro',
+    ready: true,
+  },
 ];

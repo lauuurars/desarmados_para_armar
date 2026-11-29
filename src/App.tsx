@@ -8,6 +8,7 @@ import { Roots } from './components/Roots/Roots';
 import { FutureSection } from './components/Future/FutureSection';
 import { HeritageSection } from './components/Heritage/HeritageSection';
 import { TerritorySection } from './components/Territory/TerritorySection';
+import { GuaranteesSection } from './components/Guarantees/GuaranteesSection';
 import { useFinePointer } from './hooks/useFinePointer';
 import { useLenis } from './hooks/useLenis';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
@@ -161,15 +162,10 @@ export function App() {
 
         <TerritorySection prefersReducedMotion={prefersReducedMotion} />
 
-        {/* Continuación en fondo crema al completar la sección 5 */}
-        <section
-          id="continuacion"
-          className="flex min-h-[65svh] w-full items-center justify-center bg-cream px-6 py-24 text-green"
-        >
-          <p className="font-display text-2xl tracking-[-0.04em] text-green/50">
-            [PENDIENTE]
-          </p>
-        </section>
+        <GuaranteesSection
+          isFinePointer={isFinePointer}
+          prefersReducedMotion={prefersReducedMotion}
+        />
       </main>
     </>
   );
