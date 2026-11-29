@@ -5,6 +5,7 @@ import { Header } from './components/Header';
 import { Menu } from './components/Menu';
 import { Hero } from './components/Hero/Hero';
 import { Roots } from './components/Roots/Roots';
+import { FutureSection } from './components/Future/FutureSection';
 import { SITE_COPY } from './data/copy';
 import { useFinePointer } from './hooks/useFinePointer';
 import { useLenis } from './hooks/useLenis';
@@ -18,8 +19,11 @@ export function App() {
   const lenis = useLenis(prefersReducedMotion);
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isOnDarkSection, setIsOnDarkSection] = useState(false);
+  const [isOnRootsDark, setIsOnRootsDark] = useState(false);
+  const [isOnFutureDark, setIsOnFutureDark] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  const isOnDarkSection = isOnRootsDark || isOnFutureDark;
 
   // Bloquea el scroll de Lenis mientras el menú está abierto
   useEffect(() => {
@@ -40,7 +44,7 @@ export function App() {
     return el;
   };
 
-  // Respeta el hash inicial en la URL (ej. /#raices)
+  // Respeta el hash inicial en la URL (ej. /#raices o /#seccion-3)
   useEffect(() => {
     const hash = window.location.hash.replace('#', '');
     if (!hash) return;
@@ -63,15 +67,19 @@ export function App() {
     const sec3El = document.getElementById('seccion-3');
     if (!rootsEl) return;
 
+    const endEl = sec3El?.parentElement?.classList.contains('pin-spacer')
+      ? sec3El.parentElement
+      : (sec3El ?? rootsEl);
+
     const trigger = ScrollTrigger.create({
       trigger: rootsEl,
-      endTrigger: sec3El ?? rootsEl,
+      endTrigger: endEl,
       start: 'top 72px',
       end: sec3El ? 'top 72px' : 'bottom 72px',
-      onEnter: () => setIsOnDarkSection(true),
-      onLeave: () => setIsOnDarkSection(false),
-      onEnterBack: () => setIsOnDarkSection(true),
-      onLeaveBack: () => setIsOnDarkSection(false),
+      onEnter: () => setIsOnRootsDark(true),
+      onLeave: () => setIsOnRootsDark(false),
+      onEnterBack: () => setIsOnRootsDark(true),
+      onLeaveBack: () => setIsOnRootsDark(false),
     });
 
     return () => {
@@ -130,12 +138,17 @@ export function App() {
           prefersReducedMotion={prefersReducedMotion}
         />
 
+        <FutureSection
+          prefersReducedMotion={prefersReducedMotion}
+          onDarkOverlayChange={setIsOnFutureDark}
+        />
+
         <section
-          id="seccion-3"
-          className="flex min-h-[60svh] w-full items-center justify-center bg-cream px-6 py-24 text-green"
+          id="seccion-4"
+          className="flex min-h-[50svh] w-full items-center justify-center bg-cream px-6 py-24 text-green"
         >
-          <p className="font-display text-2xl tracking-[-0.04em] text-green/60">
-            {SITE_COPY.section3.placeholder}
+          <p className="font-display text-2xl tracking-[-0.04em] text-green/50">
+            {SITE_COPY.section4.placeholder}
           </p>
         </section>
       </main>
