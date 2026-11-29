@@ -25,4 +25,9 @@ export const SECTIONS: SectionItem[] = [
     label: 'La Herencia que nos Une',
     ready: true,
   },
+  {
+    id: 'territorio',
+    label: 'Un territorio al que queremos volver',
+    ready: true,
+  },
 ];

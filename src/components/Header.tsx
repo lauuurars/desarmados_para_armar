@@ -60,8 +60,8 @@ export function Header({
           }
           className={`pointer-events-auto absolute right-5 top-7 flex h-[54px] w-[54px] items-center justify-center rounded-full border transition-colors duration-300 md:right-[50px] md:top-[44px] ${
             useLightControls
-              ? 'border-cream-text/45 bg-green/35 text-cream-text hover:border-cream-text hover:bg-green/60'
-              : 'border-accent/40 bg-cream/60 text-accent hover:border-accent hover:bg-cream/90'
+              ? 'border-cream-text bg-transparent text-cream-text hover:bg-cream-text/15'
+              : 'border-accent/45 bg-cream/70 text-accent hover:border-accent hover:bg-cream'
           }`}
         >
           {isMenuOpen ? (

@@ -7,6 +7,7 @@ import { Hero } from './components/Hero/Hero';
 import { Roots } from './components/Roots/Roots';
 import { FutureSection } from './components/Future/FutureSection';
 import { HeritageSection } from './components/Heritage/HeritageSection';
+import { TerritorySection } from './components/Territory/TerritorySection';
 import { useFinePointer } from './hooks/useFinePointer';
 import { useLenis } from './hooks/useLenis';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
@@ -19,11 +20,11 @@ export function App() {
   const lenis = useLenis(prefersReducedMotion);
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isOnRootsDark, setIsOnRootsDark] = useState(false);
+  const [isOnGreenSection, setIsOnGreenSection] = useState(false);
   const [isOnFutureDark, setIsOnFutureDark] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  const isOnDarkSection = isOnRootsDark || isOnFutureDark;
+  const isOnDarkSection = isOnGreenSection || isOnFutureDark;
 
   // Bloquea el scroll de Lenis mientras el menú está abierto
   useEffect(() => {
@@ -44,7 +45,7 @@ export function App() {
     return el;
   };
 
-  // Respeta el hash inicial en la URL (ej. /#raices o /#seccion-3)
+  // Respeta el hash inicial en la URL (ej. /#raices, /#herencia, /#territorio)
   useEffect(() => {
     const hash = window.location.hash.replace('#', '');
     if (!hash) return;
@@ -61,31 +62,44 @@ export function App() {
     return () => window.clearTimeout(timer);
   }, [lenis, prefersReducedMotion]);
 
-  // Detecta cuando el header cruza la sección 2 (fondo verde, incluyendo todo el pin)
+  // Detecta de forma exacta si el botón de menú (y = 72 px) está sobre una sección verde (#raices o #territorio)
   useEffect(() => {
-    const rootsEl = document.getElementById('raices');
-    const sec3El = document.getElementById('seccion-3');
-    if (!rootsEl) return;
+    const HEADER_PROBE_Y = 72;
+    const GREEN_IDS = ['raices', 'territorio'];
 
-    const endEl = sec3El?.parentElement?.classList.contains('pin-spacer')
-      ? sec3El.parentElement
-      : (sec3El ?? rootsEl);
+    const checkHeaderSurface = () => {
+      let overGreen = false;
+      for (const id of GREEN_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        // Usamos el pin-spacer si existe para cubrir el 100 % del recorrido pinned
+        const boxEl = el.parentElement?.classList.contains('pin-spacer')
+          ? el.parentElement
+          : el;
+        const rect = boxEl.getBoundingClientRect();
+        if (rect.top <= HEADER_PROBE_Y && rect.bottom > HEADER_PROBE_Y) {
+          overGreen = true;
+          break;
+        }
+      }
+      setIsOnGreenSection((prev) => (prev === overGreen ? prev : overGreen));
+    };
 
-    const trigger = ScrollTrigger.create({
-      trigger: rootsEl,
-      endTrigger: endEl,
-      start: 'top 72px',
-      end: sec3El ? 'top 72px' : 'bottom 72px',
-      onEnter: () => setIsOnRootsDark(true),
-      onLeave: () => setIsOnRootsDark(false),
-      onEnterBack: () => setIsOnRootsDark(true),
-      onLeaveBack: () => setIsOnRootsDark(false),
-    });
+    checkHeaderSurface();
+    window.addEventListener('scroll', checkHeaderSurface, { passive: true });
+    window.addEventListener('resize', checkHeaderSurface, { passive: true });
+    if (lenis) {
+      lenis.on('scroll', checkHeaderSurface);
+    }
 
     return () => {
-      trigger.kill();
+      window.removeEventListener('scroll', checkHeaderSurface);
+      window.removeEventListener('resize', checkHeaderSurface);
+      if (lenis) {
+        lenis.off('scroll', checkHeaderSurface);
+      }
     };
-  }, [prefersReducedMotion]);
+  }, [lenis, prefersReducedMotion]);
 
   const scrollToSection = useCallback(
     (id: string) => {
@@ -144,6 +158,18 @@ export function App() {
         />
 
         <HeritageSection prefersReducedMotion={prefersReducedMotion} />
+
+        <TerritorySection prefersReducedMotion={prefersReducedMotion} />
+
+        {/* Continuación en fondo crema al completar la sección 5 */}
+        <section
+          id="continuacion"
+          className="flex min-h-[65svh] w-full items-center justify-center bg-cream px-6 py-24 text-green"
+        >
+          <p className="font-display text-2xl tracking-[-0.04em] text-green/50">
+            [PENDIENTE]
+          </p>
+        </section>
       </main>
     </>
   );
