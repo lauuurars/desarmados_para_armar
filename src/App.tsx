@@ -10,6 +10,7 @@ import { HeritageSection } from './components/Heritage/HeritageSection';
 import { TerritorySection } from './components/Territory/TerritorySection';
 import { GuaranteesSection } from './components/Guarantees/GuaranteesSection';
 import { VisualDividerSection } from './components/Divider/VisualDividerSection';
+import { SupportFooter } from './components/Support/SupportFooter';
 import { useFinePointer } from './hooks/useFinePointer';
 import { useLenis } from './hooks/useLenis';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
@@ -64,10 +65,10 @@ export function App() {
     return () => window.clearTimeout(timer);
   }, [lenis, prefersReducedMotion]);
 
-  // Detecta de forma exacta si el botón de menú (y = 72 px) está sobre una sección verde (#raices o #territorio)
+  // Detecta de forma exacta si el botón de menú (y = 72 px) está sobre una sección verde (#raices, #territorio o #apoyo)
   useEffect(() => {
     const HEADER_PROBE_Y = 72;
-    const GREEN_IDS = ['raices', 'territorio'];
+    const GREEN_IDS = ['raices', 'territorio', 'apoyo'];
 
     const checkHeaderSurface = () => {
       let overGreen = false;
@@ -170,6 +171,12 @@ export function App() {
 
         <VisualDividerSection prefersReducedMotion={prefersReducedMotion} />
       </main>
+
+      <SupportFooter
+        isFinePointer={isFinePointer}
+        prefersReducedMotion={prefersReducedMotion}
+        isInert={isMenuOpen}
+      />
     </>
   );
 }

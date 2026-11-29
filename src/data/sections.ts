@@ -35,4 +35,9 @@ export const SECTIONS: SectionItem[] = [
     label: 'Que cuidar No cueste el Futuro',
     ready: true,
   },
+  {
+    id: 'apoyo',
+    label: 'Apoyo y fuentes',
+    ready: true,
+  },
 ];
